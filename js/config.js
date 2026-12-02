@@ -26,9 +26,9 @@ const siteConfig = {
     { label: "Sistemas", href: "#systems", enabled: true },
     { label: "Funcionalidades", href: "#features", enabled: true },
     { label: "Servicios", href: "#services", enabled: true },
-    { label: "WhatsApp API", href: "#waapi", enabled: true },
+    { label: "WhatsApp", href: "#waapi", enabled: true },
     { label: "Planes", href: "#pricing", enabled: true },
-        { label: "Seguridad", href: "#security", enabled: true },
+        { label: "Seguridad", href: "#security", enabled: false },
     { label: "FAQ", href: "#faq", enabled: true } ],
     contactButton: { enabled: true, label: "Contacto", message: "¡Hola! Quisiera hablar con alguien del equipo de Listo System." } },
 
