@@ -110,13 +110,51 @@ S.footer = () => {
   <div class="copy"><span>© ${new Date().getFullYear()} ${esc(C.brand.name)}. ${esc(f.copyright)}</span><span>${list(f.legal).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener" style="margin-left:14px">${esc(l.label)}</a>`).join("")}</span></div></div></footer>`;
 };
 
+S.systems = () => {
+  const x = C.systems; if (!on(x)) return "";
+  return `<section class="alt" id="systems"><div class="wrap">${head(x.eyebrow, x.title, x.subtitle)}<div class="sysg">${list(x.items).map(i => `<article class="card sys"><span class="eyebrow">${esc(i.tag)}</span><h3>${esc(i.name)}</h3><p class="muted">${esc(i.text)}</p><ul class="ck">${i.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul>${waBtn(i.button, i.message, "btn btn-p")}</article>`).join("")}</div></div></section>`;
+};
+S.extras = () => {
+  const x = C.extras; if (!on(x)) return "";
+  return `<section id="extras"><div class="wrap">${head(x.eyebrow, x.title, x.subtitle)}<div class="grid">${list(x.items).map(i => `<div class="card"><div class="xi" aria-hidden="true">${esc(i.icon)}</div><h3>${esc(i.title)}</h3><p class="muted">${esc(i.text)}</p></div>`).join("")}</div></div></section>`;
+};
+S.services = () => {
+  const x = C.services; if (!on(x)) return "";
+  return `<section class="alt" id="services"><div class="wrap">${head(x.eyebrow, x.title, x.subtitle)}<div class="sysg">${list(x.items).map(i => `<article class="card sys"><div class="xi" aria-hidden="true">${esc(i.icon)}</div><h3>${esc(i.title)}</h3><p class="muted">${esc(i.text)}</p><ul class="ck">${i.benefits.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("")}</div>${on(x.button) ? `<div style="text-align:center;margin-top:32px">${waBtn(x.button.text, x.button.message)}</div>` : ""}</div></section>`;
+};
+S.waApi = () => {
+  const x = C.waApi; if (!on(x)) return "";
+  return `<section class="waapi" id="waapi"><div class="wrap"><div class="wahead"><span class="eyebrow">${esc(x.eyebrow)}</span><h2>${esc(x.title)}</h2><p>${esc(x.subtitle)}</p></div>
+  <div class="wagrid"><ol class="wasteps">${x.steps.map((st, k) => `<li><span class="wan">${k + 1}</span><div><strong>${esc(st.title)}</strong><p>${esc(st.text)}</p></div></li>`).join("")}</ol>
+  <div class="wauses"><strong>${esc(x.usesTitle)}</strong><ul>${x.uses.map(u => `<li>${esc(u)}</li>`).join("")}</ul>${x.sample ? `<div class="wachat"><small>${esc(x.sample.label)}</small><div class="wabub">${esc(x.sample.text)}<span>${esc(x.sample.time)} ✓✓</span></div></div>` : ""}${on(x.button) ? waBtn(x.button.text, x.button.message, "btn btn-w") : ""}</div></div></div></section>`;
+};
+S.pymes = () => {
+  const x = C.pymes; if (!on(x)) return "";
+  const P = x.panel, gs = n => money(n), pc = (a, b) => Math.min(100, Math.round(a / b * 100));
+  const bar = (lbl, sold, tgt, extra) => `<div class="pbar"><div class="pbt"><span>${esc(lbl)}</span><b>${pc(sold, tgt)} %</b></div><div class="pbtrack"><i style="width:${pc(sold, tgt)}%"></i></div><div class="pbf"><span>Vendido ${gs(sold)}</span><span>de ${gs(tgt)}</span></div>${extra || ""}</div>`;
+  const panel = `<div class="ppanel" role="img" aria-label="Ejemplo del panel con meta del mes, meta de hoy y punto de equilibrio"><small class="plbl">${esc(P.label)}</small>
+    ${bar(P.month, P.sold, P.monthValue, `<p class="pnote">Faltan ${P.daysLeft} días · te quedan ${gs(P.monthValue - P.sold)} por vender</p>`)}
+    ${bar(P.today, P.todaySold, P.todayValue)}
+    <div class="pbe"><div><small>${esc(P.breakEven)}</small><b>${gs(P.breakEvenValue)}</b></div><span class="pok">✓ Superado</span></div>
+    <p class="pnote">${esc(P.note)}</p></div>`;
+  return `<section class="pymes" id="pymes"><div class="wrap"><div class="pyhead"><div class="pyt"><span class="eyebrow">${esc(x.eyebrow)}</span><h2>${esc(x.title)}</h2><p class="muted">${esc(x.subtitle)}</p>
+    <ul class="pyprom">${x.promises.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${on(x.button) ? waBtn(x.button.text, x.button.message) : ""}</div>${panel}</div>
+    <div class="grid pygrid">${list(x.items).map(i => `<div class="card"><div class="xi" aria-hidden="true">${esc(i.icon)}</div><h3>${esc(i.title)}</h3><p class="muted">${esc(i.text)}</p></div>`).join("")}</div></div></section>`;
+};
 function init() {
   document.title = C.seo.title || C.brand.name;
   let m = document.querySelector('meta[name="description"]'); if (m) m.content = C.seo.description || "";
   document.documentElement.style.setProperty("--primary", C.theme.primary);
   document.documentElement.style.setProperty("--accent", C.theme.accent);
-  $("#app").innerHTML = ["header","hero","features","statistics","testimonials","pricing","faq","trustBadges","about","security","finalCta","footer"].map(k => S[k]()).join("") +
+  $("#app").innerHTML = ["header","hero","pymes","systems","features","extras","services","waApi","statistics","testimonials","pricing","faq","trustBadges","about","security","finalCta","footer"].map(k => S[k]()).join("") +
     (waOn() && C.whatsapp.floatingButton ? `<a class="fab" href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>` : "");
+  const up = document.createElement("button");
+  up.className = "totop"; up.type = "button"; up.setAttribute("aria-label", "Volver arriba"); up.title = "Volver arriba";
+  up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  up.onclick = () => { const r = matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({ top: 0, behavior: r ? "auto" : "smooth" }); };
+  document.body.appendChild(up);
+  const showUp = () => up.classList.toggle("show", window.scrollY > 500);
+  window.addEventListener("scroll", showUp, { passive: true }); showUp();
   const b = $(".burger"), mn = $(".menu");
   if (b) { b.onclick = () => { const o = mn.classList.toggle("open"); b.setAttribute("aria-expanded", o); }; mn.onclick = e => { if (e.target.tagName === "A") mn.classList.remove("open"); }; }
   const rvs = [...document.querySelectorAll(".card:not(.tc),.feat,details")];
